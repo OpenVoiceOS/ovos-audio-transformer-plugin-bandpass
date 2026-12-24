@@ -82,17 +82,15 @@ check(f"Its name is `{name}`, and its priority is `{priority}`." in reference,
       "filter.md: name or priority differs")
 check(f"The plugin has priority `{priority}`." in TEXT["docs/runtime.md"],
       "runtime.md: priority differs")
-for method in ("transform", "feed_speech_utterance"):
-    node = methods[method]
-    args = ", ".join(f"{a.arg}: {ast.unparse(a.annotation)}" for a in node.args.args[1:])
-    signature = f"{method}({args}) -> {ast.unparse(node.returns)}"
-    signature = signature.replace("Tuple[(bytes, Dict)]", "Tuple[bytes, Dict]")
-    check(f"`{signature}`" in reference, f"filter.md: signature {signature} missing")
+node = methods["transform"]
+args = ", ".join(f"{a.arg}: {ast.unparse(a.annotation)}" for a in node.args.args[1:])
+signature = f"transform({args}) -> {ast.unparse(node.returns)}"
+signature = signature.replace("Tuple[(bytes, Dict)]", "Tuple[bytes, Dict]")
+check(f"`{signature}`" in reference, f"filter.md: signature {signature} missing")
 
-# Two filter passes: true while feed_speech_utterance calls transform
-two_passes = any(isinstance(n, ast.Call) and ast.unparse(n.func) == "self.transform"
-                 for n in ast.walk(methods["feed_speech_utterance"]))
-check(two_passes, "feed_speech_utterance does not filter: fix the two-pass text")
+# One filter pass: the runner calls these two methods, and one of them filters
+check("feed_speech_utterance" not in methods,
+      "feed_speech_utterance is overridden: fix the text on the filter pass")
 
 # Log line of the plugin, with the default settings
 log = (f"band-pass [{defaults['low_hz']:.0f}-{defaults['high_hz']:.0f} Hz, "
@@ -101,7 +99,7 @@ log = (f"band-pass [{defaults['low_hz']:.0f}-{defaults['high_hz']:.0f} Hz, "
 check(log in TEXT["docs/runtime.md"], f"runtime.md: log line differs from '{log}'")
 
 print(f"compared: {len(defaults)} keys, name, priority {priority}, {json_blocks} JSON blocks, "
-      f"{python_blocks} Python blocks, 2 signatures, 1 log line, {len(TEXT)} pages")
+      f"{python_blocks} Python blocks, 1 signature, 1 log line, {len(TEXT)} pages")
 for error in errors:
     print(f"FAIL: {error}")
 print(f"differences: {len(errors)}")

@@ -1,7 +1,7 @@
 # Where the filter runs
 
 <!-- agent-hint
-covers: the programs that run the plugin, the two filter passes, the order of transformers and the log lines
+covers: the programs that run the plugin, the filter pass, the order of transformers and the log lines
 source: ovos_bandpass_transformer/__init__.py, pyproject.toml
 generated: no
 verify: python3 docs/check_examples.py
@@ -33,19 +33,19 @@ For example, the default settings on 48000 Hz audio give a band of 900 to 10200 
 Enable the plugin on one side only.
 When a device and a server both enable it, the audio passes through the filter on each side.
 
-## Two filter passes
+## One filter pass
 
 The `ovos-plugin-manager` transformer runner calls `feed_speech_utterance` and then `transform`.
-Each of these two methods of the plugin filters the audio.
+Only `transform` filters the audio.
+The plugin does not change `feed_speech_utterance` of the base class, which returns the audio as it is.
 
 ```mermaid
 flowchart LR
-  audio[Recorded utterance] --> first["feed_speech_utterance: filter"]
-  first --> second["transform: filter"]
-  second --> stt[STT]
+  audio[Recorded utterance] --> filter["transform: filter"]
+  filter --> stt[STT]
 ```
 
-Each edge of the pass-band thus loses 6 dB, not 3 dB.
+Each edge of the pass-band thus loses 3 dB.
 
 ## Limits in the listener
 
@@ -81,7 +81,7 @@ The runner writes this line at `INFO` level when it loads the plugin:
 loaded audio transformer plugin: ovos-audio-transformer-plugin-bandpass
 ```
 
-With the default settings, the plugin writes this line at `DEBUG` level for each filter pass on audio that is not empty:
+With the default settings, the plugin writes this line at `DEBUG` level for each utterance that is not empty:
 
 ```text
 band-pass [300-3400 Hz, order 4] filtered <number> bytes of 16000 Hz audio

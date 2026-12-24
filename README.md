@@ -58,8 +58,8 @@ An empty object, `{}`, also enables the plugin.
 The edges and the order then get their defaults.
 The `sample_rate` then comes from `listener.sample_rate` when that key is set.
 
-With the `ovos-plugin-manager` transformer runner, the plugin filters each utterance two times.
-The band edges thus lose 6 dB, not 3 dB.
+The plugin filters each utterance one time.
+The band edges thus lose 3 dB.
 [Where the filter runs](docs/runtime.md) gives the details.
 
 ## Example
