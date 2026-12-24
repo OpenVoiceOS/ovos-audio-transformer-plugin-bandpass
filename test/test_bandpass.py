@@ -94,3 +94,14 @@ def test_aggressive_band_on_low_rate_still_designs():
     xf = BandpassAudioTransformer({"low_hz": 300, "high_hz": 3900, "sample_rate": 8000})
     out, _ = xf.transform(tone(1000))
     assert isinstance(out, bytes)
+
+
+def test_ovos_filters_an_utterance_once(xf, monkeypatch):
+    """OVOS calls feed_speech_utterance() and then transform()."""
+    from ovos_plugin_manager.transformer_services import AudioTransformersService
+    name = "ovos-audio-transformer-plugin-bandpass"
+    monkeypatch.setattr(AudioTransformersService, "find_plugins",
+                        classmethod(lambda cls: {name: BandpassAudioTransformer}.items()))
+    service = AudioTransformersService(config={"audio_transformers": {name: xf.config}})
+    source = tone(250)  # near the low edge, where a second pass shows
+    assert service.transform(source)[0] == xf.transform(source)[0]
