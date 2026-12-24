@@ -22,12 +22,12 @@ The filter also attenuates the part of the voice that is outside the band.
 uv pip install --prerelease=allow ovos-audio-transformer-plugin-bandpass
 ```
 
-The command needs `--prerelease=allow` for two reasons.
-The stable release of the plugin requires `ovos-plugin-manager` below 3.0.0.
-The `ovos-dinkum-listener` releases that send the filtered audio to STT are prereleases.
+The command needs `--prerelease=allow` because the stable release of the plugin requires `ovos-plugin-manager` below 3.0.0.
+The latest prerelease does not have this limit.
 
 Install the plugin in the environment of the program that runs it.
 With `ovos-dinkum-listener`, use release 0.11.4a1 or a later release.
+These releases are prereleases, and the command above does not install them.
 An earlier listener release does not send the filtered audio to STT.
 
 ## Configuration

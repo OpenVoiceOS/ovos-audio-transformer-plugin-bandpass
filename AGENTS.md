@@ -12,7 +12,7 @@ The package is `ovos_bandpass_transformer`.
 | `pyproject.toml` | Dependencies and the `opm.transformer.audio` entry point |
 | `test/test_bandpass.py` | Tests of the filter |
 | `docs/` | Pages, and `check_examples.py`, which compares them with the code |
-| `.github/workflows/` | CI and release workflows, from `OpenVoiceOS/gh-automations` |
+| `.github/workflows/` | CI and release workflows. All except `conventional-label.yml` call `OpenVoiceOS/gh-automations` |
 
 ## Test and lint
 

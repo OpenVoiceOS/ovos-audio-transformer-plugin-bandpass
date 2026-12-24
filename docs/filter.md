@@ -52,13 +52,13 @@ The second value of the result is an empty dictionary, so the plugin adds no mes
 
 One filter pass attenuates each edge of the pass-band by 3 dB.
 
-The plugin keeps each edge inside the range that the filter design accepts.
+The plugin moves an edge in two cases, so that the filter design accepts it.
 Half of the sample rate is the Nyquist frequency.
 
 - A `high_hz` at or above the Nyquist frequency moves to just below it.
 - A `low_hz` at or below 0 moves to just above 0.
-- A `low_hz` equal to or greater than `high_hz` raises `ValueError`.
 
+A `low_hz` equal to or greater than `high_hz` raises `ValueError`.
 The plugin does not move a `low_hz` that is too high.
 A `low_hz` at or above the Nyquist frequency makes the filter design fail.
 
@@ -74,7 +74,8 @@ Its name is `ovos-audio-transformer-plugin-bandpass`, and its priority is `10`.
 | `feed_speech_utterance` | `feed_speech_utterance(chunk: bytes) -> bytes` | The filtered audio. |
 | `default_config` | property | A dictionary of the four config keys and their defaults. |
 
-The attributes `low_hz`, `high_hz`, `sample_rate` and `order` hold the values in use.
+The attributes `low_hz`, `high_hz`, `sample_rate` and `order` hold the configured values.
+They do not show an edge that the filter design moved.
 
 When `config` is `None` or empty, the class reads `mycroft.conf`.
 When `config` has a key, the class uses `config` alone, and each other key gets its default.

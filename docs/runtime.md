@@ -15,6 +15,7 @@ It also tells you how to check that the plugin runs.
 
 Each program reads the `audio_transformers` section of the `mycroft.conf` on its own machine.
 An `audio_transformers` list in the config of `hivemind-audio-binary-protocol` replaces the list of enabled plugins.
+An empty list has no effect.
 
 | Program | First release with filtered STT audio | Audio that the plugin filters |
 | :--- | :--- | :--- |
