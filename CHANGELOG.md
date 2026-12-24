@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-bandpass/tree/0.0.3a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-bandpass/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#11](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-bandpass/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-bandpass/tree/0.0.3a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-bandpass/compare/0.0.2a3...0.0.3a1)
