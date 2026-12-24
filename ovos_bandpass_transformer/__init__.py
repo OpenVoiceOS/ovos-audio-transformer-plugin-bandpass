@@ -54,10 +54,6 @@ class BandpassAudioTransformer(AudioTransformer):
             f"filtered {len(audio_data)} bytes of {self.sample_rate} Hz audio")
         return out, {}
 
-    def feed_speech_utterance(self, chunk: bytes) -> bytes:
-        """Filter a full speech utterance, returning only the audio."""
-        return self.transform(chunk)[0]
-
     @property
     def default_config(self) -> Dict:
         return {"low_hz": 300.0, "high_hz": 3400.0, "sample_rate": 16000, "order": 4}

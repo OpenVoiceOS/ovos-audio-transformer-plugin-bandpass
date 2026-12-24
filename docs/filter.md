@@ -33,8 +33,6 @@ with wave.open("filtered.wav", "wb") as target:
     target.writeframes(filtered)
 ```
 
-A direct call of `transform` filters the audio one time.
-
 ## Processing steps
 
 `transform` does these steps for each utterance:
@@ -50,7 +48,7 @@ The second value of the result is an empty dictionary, so the plugin adds no mes
 
 ## Band edges
 
-One filter pass attenuates each edge of the pass-band by 3 dB.
+The filter attenuates each edge of the pass-band by 3 dB.
 
 The plugin moves an edge in two cases, so that the filter design accepts it.
 Half of the sample rate is the Nyquist frequency.
@@ -71,7 +69,6 @@ Its name is `ovos-audio-transformer-plugin-bandpass`, and its priority is `10`.
 | :--- | :--- | :--- |
 | Constructor | `BandpassAudioTransformer(config: Optional[dict] = None)` | A plugin with a filter designed for `sample_rate`. |
 | `transform` | `transform(audio_data: bytes) -> Tuple[bytes, Dict]` | The filtered audio and an empty dictionary. |
-| `feed_speech_utterance` | `feed_speech_utterance(chunk: bytes) -> bytes` | The filtered audio. |
 | `default_config` | property | A dictionary of the four config keys and their defaults. |
 
 The attributes `low_hz`, `high_hz`, `sample_rate` and `order` hold the configured values.
